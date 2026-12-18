@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /initiatives/{initiativeId} {
+      allow read: if resource.data.published == true;
+      allow write: if false;
+    }
+
+    match /activities/{activityId} {
+      allow read: if resource.data.published == true;
+      allow write: if false;
+    }
+
+    match /requests/{requestId} {
+      allow create: if request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && (
+          (request.resource.data.kind == 'contact'
+            && request.resource.data.keys().hasOnly(['kind', 'name', 'phone', 'email', 'message', 'status', 'createdAt'])
+            && request.resource.data.keys().hasAll(['kind', 'name', 'phone', 'email', 'message', 'status', 'createdAt'])
+            && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+            && request.resource.data.phone is string && request.resource.data.phone.size() >= 5 && request.resource.data.phone.size() <= 30
+            && request.resource.data.email is string && request.resource.data.email.size() <= 150
+            && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 2000)
+          ||
+          (request.resource.data.kind == 'membership'
+            && request.resource.data.keys().hasOnly(['kind', 'name', 'phone', 'email', 'interests', 'experience', 'status', 'createdAt'])
+            && request.resource.data.keys().hasAll(['kind', 'name', 'phone', 'email', 'interests', 'experience', 'status', 'createdAt'])
+            && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+            && request.resource.data.phone is string && request.resource.data.phone.size() >= 5 && request.resource.data.phone.size() <= 30
+            && request.resource.data.email is string && request.resource.data.email.size() > 0 && request.resource.data.email.size() <= 150
+            && request.resource.data.interests is string && request.resource.data.interests.size() > 0 && request.resource.data.interests.size() <= 300
+            && request.resource.data.experience is string && request.resource.data.experience.size() <= 1000)
+        );
+      allow read, update, delete: if false;
+    }
+  }
+}

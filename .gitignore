@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+.turbo/
+
+# Local environment files (keep sample templates)
+.env*
+!.env.example
+!.env.*.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Firebase local state and emulator data
+.firebase/
+firebase-export-*/
+
+# Deployment output
+.vercel/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
